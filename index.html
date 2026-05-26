@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>BrightBridge Overseas</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <link rel="icon" type="image/jpeg" href="favicon.jpeg">
+  <link rel="apple-touch-icon" href="favicon.jpeg">
+  <meta name="theme-color" content="#0f2027">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f7ff;
+      scroll-behavior: smooth;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: linear-gradient(90deg,#0f2027,#203a43,#2c5364);
+    }
+
+    .navbar a {
+      color: white !important;
+      font-weight: 500;
+    }
+
+    .logo {
+      height: 50px;
+      width: 50px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid gold;
+      margin-right: 10px;
+    }
+
+    /* HERO */
+    .hero {
+      height: 90vh;
+      background: linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.7)), url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f");
+      background-size: cover;
+      background-position: center;
+      color: white;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 55px;
+      font-weight: 700;
+    }
+
+    .hero p {
+      font-size: 20px;
+      margin-top: 15px;
+    }
+
+    .hero-btn {
+      padding: 12px 28px;
+      background: #ff7a18;
+      border: none;
+      border-radius: 30px;
+      color: white;
+      font-weight: 600;
+      transition: .4s;
+    }
+
+    .hero-btn:hover {
+      background: #ffb347;
+      transform: scale(1.05);
+    }
+
+    /* SECTION TITLE */
+    .section-title {
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 50px;
+    }
+
+    /* SERVICE CARD */
+    .service-card {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      transition: .4s;
+      height: 100%;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+
+    /* MBBS highlight */
+    .highlight {
+      background: linear-gradient(90deg,#11998e,#38ef7d);
+      color: white;
+      padding: 40px;
+      border-radius: 15px;
+    }
+
+    /* WHY US */
+    .why-box {
+      padding: 25px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: .3s;
+    }
+
+    .why-box:hover {
+      transform: scale(1.05);
+    }
+
+    /* DIRECTOR */
+    .director {
+      background: #203a43;
+      color: white;
+      padding: 60px;
+      border-radius: 20px;
+    }
+
+    /* FORM */
+    .form-section {
+      background: linear-gradient(90deg,#667eea,#764ba2);
+      padding: 60px;
+      color: white;
+      border-radius: 20px;
+    }
+
+    .form-control {
+      border-radius: 30px;
+      padding: 12px;
+    }
+
+    .submit-btn {
+      background: #ff7a18;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 30px;
+      color: white;
+      font-weight: 600;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #111;
+      color: white;
+      padding: 25px;
+      text-align: center;
+    }
+
+    /* SOCIAL */
+    .social {
+      display: inline-block;
+      margin: 0 10px;
+      font-size: 22px;
+      color: white;
+      width: 45px;
+      height: 45px;
+      line-height: 45px;
+      text-align: center;
+      border-radius: 50%;
+      transition: 0.3s;
+    }
+
+    .insta {
+      background: linear-gradient(45deg,#feda75,#d62976,#962fbf);
+    }
+
+    .fb {
+      background: #1877f2;
+    }
+
+    .social:hover {
+      transform: scale(1.15);
+    }
+
+    /* WHATSAPP */
+    .whatsapp {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25D366;
+      color: white;
+      font-size: 25px;
+      padding: 15px 18px;
+      border-radius: 50%;
+      text-decoration: none;
+      z-index: 1000;
+    }
+
+    .gallery-box {
+      height: 250px;
+      overflow: hidden;
+      border-radius: 15px;
+    }
+
+    .gallery-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.4s;
+    }
+
+    .gallery-box:hover img {
+      transform: scale(1.1);
+    }
+
+    /* MARQUEE */
+    .marquee {
+      overflow: hidden;
+      position: relative;
+      margin-top: 40px;
+    }
+
+    .marquee-content {
+      display: flex;
+      gap: 20px;
+      animation: scroll 20s linear infinite;
+    }
+
+    .marquee-content img {
+      height: 180px;
+      width: 300px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* TESTIMONIALS */
+    .testimonial-card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      transition: 0.4s;
+      position: relative;
+      overflow: hidden;
+      height: 100%;
+    }
+
+    .testimonial-card::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      background: linear-gradient(135deg,#667eea,#764ba2);
+      opacity: 0;
+      transition: 0.4s;
+      z-index: 0;
+    }
+
+    .testimonial-card:hover::before {
+      opacity: 1;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-10px);
+      color: white;
+    }
+
+    .testimonial-card * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .testimonial-icon {
+      font-size: 40px;
+      margin-bottom: 15px;
+    }
+
+    .testimonial-name {
+      font-weight: 600;
+      margin-top: 15px;
+    }
+
+    .testimonial-country {
+      font-size: 14px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <a class="whatsapp" href="https://wa.me/7984945437" target="_blank">💬</a>
+
+  <nav class="navbar navbar-expand-lg navbar-dark text-white">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="logo.jpeg" alt="Logo" class="logo">
+        BrightBridge Overseas
+      </a>
+
+      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#why">Why Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="#director">Director</a></li>
+          <li class="nav-item"><a class="nav-link" href="#form">Free Check</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Study, Work & Settle Abroad</h1>
+      <p>Your trusted partner for international education, visas, and immigration.</p>
+      <button class="hero-btn">Book Free Consultation</button>
+    </div>
+  </section>
+
+  <section id="services" class="container py-5">
+    <h2 class="section-title">Our Services</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="service-card">
+          <h4>🎓 Student Visa</h4>
+          <p>Complete support for studying abroad including university selection, application processing, documentation, and visa preparation.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="service-card">
+          <h4>✈ Visitor Visa</h4>
+          <p>Travel the world with confidence. We assist with tourist visas, documentation, flight booking, and travel itineraries.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="service-card">
+          <h4>💼 Work Permit</h4>
+          <p>Work abroad opportunities with guidance on eligibility, documentation, employer support and visa filing.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="service-card">
+          <h4>🌍 Permanent Residency</h4>
+          <p>Professional consultancy for immigration programs like Canada PR, Australia PR and other skilled migration programs.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="service-card">
+          <h4>❤️ Dependent Visa</h4>
+          <p>Helping spouses and families reunite with loved ones studying or working abroad.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="service-card">
+          <h4>🧾 Additional Services</h4>
+          <p>Flight booking, passport assistance, PCC application, insurance, SOP preparation and travel arrangements.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container py-5">
+    <div class="highlight">
+      <h2>MBBS in Georgia</h2>
+      <p>Study MBBS at globally recognized universities in Georgia with affordable tuition fees and world-class medical education.</p>
+      <p>We provide admission guidance, visa assistance, hostel support and travel arrangements for students pursuing MBBS abroad.</p>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+<section id="gallery" class="container py-5">
+
+  <h2 class="section-title text-center mb-4">Our Gallery</h2>
+
+  <div class="row g-4">
+
+    <div class="col-md-4">
+      <img src="gallery1.jpg" class="img-fluid rounded shadow" alt="">
+    </div>
+
+    <div class="col-md-4">
+      <img src="gallery2.jpg" class="img-fluid rounded shadow" alt="">
+    </div>
+
+    <div class="col-md-4">
+      <img src="gallery3.jpg" class="img-fluid rounded shadow" alt="">
+    </div>
+
+    <div class="col-md-4">
+      <img src="gallery4.jpg" class="img-fluid rounded shadow" alt="">
+    </div>
+
+    <div class="col-md-4">
+      <img src="gallery5.jpg" class="img-fluid rounded shadow" alt="">
+    </div>
+
+    <div class="col-md-4">
+      <img src="gallery6.jpg" class="img-fluid rounded shadow" alt="">
+    </div>
+
+  </div>
+
+</section>
+    
+    <div class="marquee">
+      <div class="marquee-content">
+        <img src="Image1.jpeg" alt="Work Permit Poster">
+        <img src="image2.jpeg" alt="Work Permit Poster">
+        <img src="image3.jpeg"alt="Work Permit Poster">
+      </div>
+    </div>
+  </section>
+    
+  <section id="why" class="container py-5">
+    <h2 class="section-title">Why Choose BrightBridge Overseas</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="why-box">
+          <h5>🎯 Personalized Counselling</h5>
+          <p>One-on-one guidance based on your academic background and career goals.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="why-box">
+          <h5>🌍 Global Destinations</h5>
+          <p>Study, work and immigration services for multiple international countries.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="why-box">
+          <h5>📄 Complete Support</h5>
+          <p>From admission to visa approval we assist you in every step.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="director" class="container py-5">
+    <div class="director">
+      <h2>Director's Desk</h2>
+      <h5>Message from the Founder – Yashasvi parekh</h5>
+      <p>
+        Welcome to BrightBridge Overseas. At Bright Bridge Overseas, our vision has always been to redefine the way students experience global education. As the Founder and CEO, Yashasvi Parekh, I have built this organization on the foundation of trust, integrity, and a deep understanding of every student’s aspirations. We go beyond conventional consultancy by offering a personalized, detail-oriented approach that transforms ambitions into global opportunities.
+      </p>
+      <p>
+        In an industry often driven by processes, we choose to be driven by people. Every student who walks through our doors carries a dream, and it is our responsibility to guide that dream with precision, transparency, and unwavering commitment. At Bright Bridge Overseas, success is not measured merely by visas granted, but by the confidence we instill and the futures we help shape.
+      </p>
+      <p>
+        Our journey is defined by excellence, our approach by authenticity, and our goal by your success. Our team ensures that every applicant receives personalized support from counselling to visa approval.
+      </p>
+    </div>
+  </section>
+
+  <section id="testimonials" class="container py-5">
+    <h2 class="section-title">What Our Students Say</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="testimonial-card text-center">
+          <div class="testimonial-icon"></div>
+          <p>"BrightBridge made my dream of studying in Canada possible. Smooth process and constant support!"</p>
+          <div class="testimonial-name">Priya Shah</div>
+          <div class="testimonial-country">Canada</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testimonial-card text-center">
+          <div class="testimonial-icon"></div>
+          <p>"Very professional team. They guided me perfectly for my UK student visa."</p>
+          <div class="testimonial-name">Rahul Mehta</div>
+          <div class="testimonial-country">UK</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testimonial-card text-center">
+          <div class="testimonial-icon"></div>
+          <p>"From application to visa, everything was handled smoothly. Highly recommended!"</p>
+          <div class="testimonial-name">Neha Patel</div>
+          <div class="testimonial-country">Australia</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testimonial-card text-center">
+          <div class="testimonial-icon"></div>
+          <p>"Got my work permit approved quickly. Excellent service and transparency."</p>
+          <div class="testimonial-name">Amit Verma</div>
+          <div class="testimonial-country">Germany</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testimonial-card text-center">
+          <div class="testimonial-icon"></div>
+          <p>"They helped my husband join me abroad. Very supportive and responsive team."</p>
+          <div class="testimonial-name">Kavya Desai</div>
+          <div class="testimonial-country">USA</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testimonial-card text-center">
+          <div class="testimonial-icon"></div>
+          <p>"Best consultancy experience! Clear guidance and zero confusion."</p>
+          <div class="testimonial-name">Jay Patel</div>
+          <div class="testimonial-country">Canada</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="form" class="container py-5">
+    <div class="form-section">
+      <h2 class="text-center mb-4">Free Eligibility Check</h2>
+      <div class="row justify-content-center">
+        <div class="col-md-6">
+          <form>
+            <input type="text" class="form-control mb-3" placeholder="Full Name">
+            <input type="text" class="form-control mb-3" placeholder="Phone Number">
+            <input type="email" class="form-control mb-3" placeholder="Email">
+            <select class="form-control mb-3">
+              <option>Country Interested</option>
+              <option>Canada</option>
+              <option>UK</option>
+              <option>Australia</option>
+              <option>USA</option>
+              <option>Other...</option>
+            </select>
+            <select class="form-control mb-3">
+              <option>Purpose</option>
+              <option>Study</option>
+              <option>Work</option>
+              <option>PR</option>
+              <option>Visitor</option>
+            </select>
+            <div class="text-center">
+              <button type="submit" class="submit-btn">Submit</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 BrightBridge Overseas | All Rights Reserved | </p>
+    <div class="mt-3">
+      <a href="https://instagram.com/brightbridge.overseas" target="_blank" class="social insta">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="https://facebook.com/BrightBridge Baroda" target="_blank" class="social fb">
+        <i class="fab fa-facebook-f"></i>
+      </a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
